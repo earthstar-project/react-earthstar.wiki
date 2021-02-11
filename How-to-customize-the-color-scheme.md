@@ -11,7 +11,7 @@ import "react-earthstar/styles/junior.css";  // this adds the yellow-green style
 
 Example: https://github.com/earthstar-project/earthstar-status/blob/3baab42ab6bc53122e2a7e2199a179ecb31bb23f/src/App.tsx#L22-L23
 
-## To change the color scheme
+## To change the color scheme of the Earthbar
 
 You can change the colors by setting some CSS variables which will affect everything in the Earthbar.
 
@@ -83,3 +83,7 @@ ac4 --> ac2
 ## Or do this all using code
 
 The [make-color-theme](https://github.com/earthstar-project/make-color-theme) package on NPM does the same thing as the color theme preview page.  You feed it 3 colors (light, dark, accent color) and it generates the full gradients for you.  It also has helpers for turning those numbered colors into named colors for specific purposes (buttons, etc) and for flipping light mode to dark mode colors.
+
+## What about my own app, not just the Earthbar UI?
+
+You can use these CSS variables in your own CSS for your own app too -- they can be read by any CSS on the entire page. (e.g. `{ background: var(--gr0); }`)
