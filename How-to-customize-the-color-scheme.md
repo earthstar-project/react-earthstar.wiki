@@ -84,6 +84,6 @@ ac4 --> ac2
 
 The [make-color-theme](https://github.com/earthstar-project/make-color-theme) package on NPM does the same thing as the color theme preview page.  You feed it 3 colors (light, dark, accent color) and it generates the full gradients for you.  It also has helpers for turning those numbered colors into named colors for specific purposes (buttons, etc) and for flipping light mode to dark mode colors.
 
-## What about my own app, not just the Earthbar UI?
+## What about color themes for my own app, not just the Earthbar UI?
 
 You can use these CSS variables in your own CSS for your own app too -- they can be read by any CSS on the entire page. (e.g. `{ background: var(--gr0); }`)
