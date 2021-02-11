@@ -1,18 +1,25 @@
-## How to get the built-in colorful style in React Earthstar
+## How to use the built-in yellow and green style in React Earthstar
 
-Taking earthstar-status as an example app, here's how to get the built-in styles:
+Here's how to get the built-in styles for the Earthbar:
 
-https://github.com/earthstar-project/earthstar-status/blob/3baab42ab6bc53122e2a7e2199a179ecb31bb23f/src/App.tsx#L22-L23
+In your main app.tsx file:
 
-layout.css is the structure, junior.css is the yellow and green scheme.
+```ts
+import "react-earthstar/styles/layout.css";  // this one is just the layout, no fonts or colors
+import "react-earthstar/styles/junior.css";  // this adds the yellow-green style with different fonts and details
+```
+
+Example: https://github.com/earthstar-project/earthstar-status/blob/3baab42ab6bc53122e2a7e2199a179ecb31bb23f/src/App.tsx#L22-L23
 
 ## To change the color scheme
+
+You can change the colors by setting some CSS variables which will affect everything in the Earthbar.
 
 Go to the [color scheme maker](https://codesandbox.io/s/color-contrast-calculator-2-k0som?file=/src/App.tsx) and change the first 3 colors by clicking on them until you have a scheme you like.
 
 Go to the bottom of the color scheme maker page and copy the "palette" JSON section.
 
-Make another CSS file just for your project and include it after layout and junior.  Put those colors into that CSS file and reformat them into CSS variables like this: https://github.com/earthstar-project/react-earthstar/blob/master/styles/junior.css#L1-L11
+Make another CSS file just for your project and include it after layout and junior, or use your `App.css` file if you have one.  Put those colors into that CSS file and reformat them into CSS variables like this: https://github.com/earthstar-project/react-earthstar/blob/master/styles/junior.css#L1-L11
 
 You're copying this...
 ```
@@ -50,4 +57,29 @@ palette:
 
 It'll just be a little CSS file with only the `:root {}` section with your own colors.
 
-Since it comes last it will override the colors from junior.css
+Since it comes last it will override the colors from junior.css.
+
+## Dark mode?
+
+Reverse the numbering of the color variables to get dark mode.  This will flip the color gradients.  Refer to the "Full palette" preview in the color scheme maker to understand the names.
+
+```
+this becomes that:
+
+gr0 --> gr6  // "gr" stands for "gray"
+gr1 --> gr5
+gr2 --> gr4
+gr3 --> gr3
+gr4 --> gr2
+gr5 --> gr1
+gr6 --> gr0
+
+
+ac2 --> ac4 // "ac" stands for "accent color"
+ac3 --> ac3
+ac4 --> ac2
+```
+
+## Or do this all using code
+
+The [make-color-theme](https://github.com/earthstar-project/make-color-theme) package on NPM does the same thing as the color theme preview page.  You feed it 3 colors (light, dark, accent color) and it generates the full gradients for you.  It also has helpers for turning those numbered colors into named colors for specific purposes (buttons, etc) and for flipping light mode to dark mode colors.
