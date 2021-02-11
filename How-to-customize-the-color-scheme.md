@@ -14,6 +14,40 @@ Go to the bottom of the color scheme maker page and copy the "palette" JSON sect
 
 Make another CSS file just for your project and include it after layout and junior.  Put those colors into that CSS file and reformat them into CSS variables like this: https://github.com/earthstar-project/react-earthstar/blob/master/styles/junior.css#L1-L11
 
+You're copying this...
+```
+palette:
+{
+    "gr6": "#f4eed4",
+    "gr5": "#c8bfae",
+    "gr4": "#a0948b",
+    "gr3": "#7e706e",
+    "gr2": "#615155",
+    "gr1": "#44313b",
+    "gr0": "#220d1e",
+    "ac4": "#68a699",
+    "ac3": "#29857e",
+    "ac2": "#276060"
+}
+```
+
+...and changing it into this (pretend the colors actually matched between these two examples :) )
+```css
+/* my custom colors
+:root {
+  --gr6: #faf4da;
+  --gr5: #c8bfae;
+  --gr4: #a0948b;
+  --gr3: #7e706e;
+  --gr2: #615155;
+  --gr1: #44313b;
+  --gr0: #220d1e;
+  --ac4: #68a699;
+  --ac3: #29857e;
+  --ac2: #276060;
+}
+```
+
 It'll just be a little CSS file with only the `:root {}` section with your own colors.
 
 Since it comes last it will override the colors from junior.css
