@@ -13,11 +13,11 @@ Example: https://github.com/earthstar-project/earthstar-status/blob/3baab42ab6bc
 
 ## To change the color scheme of the Earthbar
 
-You can change the colors by setting some CSS variables which will affect everything in the Earthbar.
+There are some CSS variables which will affect all the colors in the Earthbar.
 
 Go to the [color scheme maker](https://codesandbox.io/s/color-contrast-calculator-2-k0som?file=/src/App.tsx) and change the first 3 colors by clicking on them until you have a scheme you like.
 
-Go to the bottom of the color scheme maker page and copy the "palette" JSON section.
+Go to the bottom of the color scheme maker page and copy the "palette" JSON section which has gr0 through gr6, and ac2 through ac4.
 
 Make another CSS file just for your project and include it after layout and junior, or use your `App.css` file if you have one.  Put those colors into that CSS file and reformat them into CSS variables like this: https://github.com/earthstar-project/react-earthstar/blob/master/styles/junior.css#L1-L11
 
@@ -55,9 +55,7 @@ palette:
 }
 ```
 
-It'll just be a little CSS file with only the `:root {}` section with your own colors.
-
-Since it comes last it will override the colors from junior.css.
+Since it comes last it will override the colors from junior.css.  Since it's in `:root` it will apply to everything on the page.
 
 ## Dark mode?
 
